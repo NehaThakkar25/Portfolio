@@ -3,6 +3,10 @@ import { SITE_URL } from "@/lib/site";
 import { getReadSitemapEntries } from "@/lib/reads";
 import { WORK_CATEGORIES, getProjectSitemapEntries } from "@/lib/work";
 
+// Regenerate hourly so posts/projects published in Sanity appear in the sitemap
+// without needing a redeploy. Without this the sitemap is frozen at build time.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Build/deploy time: the honest <lastmod> for pages with no per-page tracking.
   const now = new Date();
