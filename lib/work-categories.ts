@@ -1,10 +1,6 @@
-// Single source of truth for Work categories.
-// Kept free of Sanity/Next imports so both the site (lib/work.ts) and the
-// Studio schema (sanity/schemas/project.ts) can read from it without pulling
-// in the Sanity client. Edit categories HERE and only here.
-//
-// `slug` is also the value stored on each project in Sanity, so the site's
-// `category == <slug>` queries match. Never let the two diverge.
+// Single source of truth for Work categories. Used by the /work page tabs
+// (components/work/WorkGrid.tsx) and to categorize projects in lib/work-projects.ts.
+// `slug` is the value each project stores in its `category` field; keep them in sync.
 export type WorkCategory = { slug: string; title: string; description: string };
 
 export const WORK_CATEGORIES: WorkCategory[] = [
