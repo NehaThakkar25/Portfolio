@@ -35,6 +35,28 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
   };
 }
 
+export function caseStudySchema(p: {
+  title: string;
+  description: string;
+  path: string; // e.g. "work/mymotor-ev-charging"
+  datePublished?: string;
+  image?: string;
+}) {
+  const url = `${SITE_URL}/${p.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: p.title,
+    description: p.description,
+    url,
+    mainEntityOfPage: url,
+    ...(p.datePublished ? { datePublished: p.datePublished } : {}),
+    ...(p.image ? { image: p.image } : {}),
+    author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
 export function blogPostingSchema(p: {
   title: string;
   excerpt: string;

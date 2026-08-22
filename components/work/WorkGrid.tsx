@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { WORK_CATEGORIES } from "@/lib/work-categories";
 import { WORK_PROJECTS, type WorkProject } from "@/lib/work-projects";
+import ChargingMapVisual from "@/components/work/mymotor/ChargingMapVisual";
 
 // Gradient fallbacks for tiles without a cover image (indexed by position).
 const COVERS = [
@@ -16,6 +17,13 @@ const COVERS = [
   "radial-gradient(120% 120% at 80% 0%, #7a2440, #2a0a16 55%)",
   "linear-gradient(135deg, #5b1a30, #3d0f20)",
 ];
+
+// Live visual covers for specific projects (rendered instead of a flat image).
+const COVER_VISUAL: Record<string, React.ReactNode> = {
+  "mymotor-ev-charging": (
+    <ChargingMapVisual className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" />
+  ),
+};
 
 const ALL = "all";
 const TABS = [{ slug: ALL, title: "All Work" }, ...WORK_CATEGORIES.map((c) => ({ slug: c.slug, title: c.title }))];
@@ -84,16 +92,17 @@ function ProjectTile({ project: p, index }: { project: WorkProject; index: numbe
         className="glass group flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-rouge/40"
       >
         <div className="relative aspect-[3/2] w-full overflow-hidden" style={{ background: COVERS[index % COVERS.length] }}>
-          {p.cover && (
-            <Image
-              src={p.cover}
-              alt={p.title}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-wine-900/50 to-transparent" />
+          {COVER_VISUAL[p.slug] ??
+            (p.cover && (
+              <Image
+                src={p.cover}
+                alt={p.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            ))}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-900/50 to-transparent" />
           <span className="absolute left-4 top-4 rounded-full bg-black/25 px-3 py-1 font-sans text-[10px] uppercase tracking-[0.16em] text-ink/80 backdrop-blur-sm">
             {titleForCategory(p.category)}
           </span>

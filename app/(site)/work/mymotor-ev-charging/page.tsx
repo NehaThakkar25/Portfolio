@@ -8,6 +8,11 @@ import JourneyMap from "@/components/work/mymotor/JourneyMap";
 import MapDiscovery from "@/components/work/mymotor/MapDiscovery";
 import Lifecycle from "@/components/work/mymotor/Lifecycle";
 import Metrics from "@/components/work/mymotor/Metrics";
+import JsonLd from "@/components/seo/JsonLd";
+import { caseStudySchema } from "@/lib/schema";
+
+const OG_DESCRIPTION =
+  "How a business bet became a shipped feature: the go/no-go call, research, journey mapping, discovery psychology, the charging lifecycle, and post-launch monitoring.";
 
 export const metadata = {
   title: "Designing EV Charging Inside MyMotor | Neha Thakkar",
@@ -17,9 +22,16 @@ export const metadata = {
   openGraph: {
     type: "article",
     title: "Designing EV Charging Inside MyMotor",
-    description:
-      "How a business bet became a shipped feature: the go/no-go call, research, journey mapping, discovery psychology, the charging lifecycle, and post-launch monitoring.",
+    description: OG_DESCRIPTION,
     url: "/work/mymotor-ev-charging",
+    siteName: "Neha Thakkar",
+    locale: "en_US",
+    authors: ["Neha Thakkar"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Designing EV Charging Inside MyMotor",
+    description: OG_DESCRIPTION,
   },
 };
 
@@ -127,6 +139,15 @@ const TAKEAWAYS = [
 export default function MyMotorCaseStudy() {
   return (
     <article className="pb-[8vh]">
+      <JsonLd
+        data={caseStudySchema({
+          title: "Designing EV Charging Inside MyMotor",
+          description:
+            "A product design case study on turning a business bet into a shipped EV charging feature inside the MyMotor vehicle super-app.",
+          path: "work/mymotor-ev-charging",
+          datePublished: "2025",
+        })}
+      />
       <ReadingProgress />
       <Hero />
 
