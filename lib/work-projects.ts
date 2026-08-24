@@ -25,6 +25,15 @@ export const WORK_PROJECTS: WorkProject[] = [
     year: "2025",
     role: "Experience & Product Design",
   },
+  {
+    slug: "manoratham",
+    title: "Manoratham Villa Stay",
+    category: "ui-ux-design",
+    summary:
+      "A serene website for a homely villa stay in the mountains of Dharamshala: minimal, earthy, and emotion-led, translating cosy Himalayan calm into a discovery-to-booking experience.",
+    year: "2025",
+    role: "UI & Website Design",
+  },
 ];
 
 const CATEGORY_SLUGS = new Set(WORK_CATEGORIES.map((c) => c.slug));

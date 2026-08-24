@@ -5,7 +5,7 @@ export type WorkCategory = { slug: string; title: string; description: string };
 
 export const WORK_CATEGORIES: WorkCategory[] = [
   { slug: "case-studies", title: "Case Studies", description: "End-to-end deep dives, from the problem to the outcome." },
-  { slug: "product-design", title: "Product Design", description: "Shipped products and the thinking behind them." },
+  { slug: "ui-ux-design", title: "UI UX Design", description: "Interfaces and experiences, from first pixel to shipped screen." },
   { slug: "ux-audits", title: "UX Audits", description: "Heuristic reviews that surface friction and the fixes." },
   { slug: "branding", title: "Branding & Identity", description: "Visual identity and brand systems." },
   { slug: "design-systems", title: "Design Systems", description: "Component libraries, tokens, and documentation." },
