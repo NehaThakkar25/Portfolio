@@ -34,6 +34,15 @@ export const WORK_PROJECTS: WorkProject[] = [
     year: "2025",
     role: "UI & Website Design",
   },
+  {
+    slug: "atuva",
+    title: "Atuva Brand Identity",
+    category: "branding",
+    summary:
+      "A full brand identity for a freeze-dried fruit and veg crisp brand: strategy, a plum-and-fruit colour system, an optically-tuned wordmark, and packs die-cut into the produce inside them.",
+    year: "2026",
+    role: "Brand Identity & Packaging",
+  },
 ];
 
 const CATEGORY_SLUGS = new Set(WORK_CATEGORIES.map((c) => c.slug));

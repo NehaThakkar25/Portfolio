@@ -1,7 +1,7 @@
 // Dark browser chrome that wraps a screenshot or mock (the "dark frame" holding
 // Manoratham's warm, earthy screens).
 export default function BrowserFrame({
-  url = "manoratham.in",
+  url = "villa.manoratham.com",
   children,
   className = "",
 }: {

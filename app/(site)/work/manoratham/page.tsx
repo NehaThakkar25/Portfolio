@@ -6,8 +6,9 @@ import ReadingProgress from "@/components/work/mymotor/ReadingProgress";
 import BrowserFrame from "@/components/work/manoratham/BrowserFrame";
 import Shot from "@/components/work/manoratham/Shot";
 import PaletteShowcase from "@/components/work/manoratham/PaletteShowcase";
-import TypeSpecimen from "@/components/work/manoratham/TypeSpecimen";
+import TypeTester from "@/components/work/manoratham/TypeTester";
 import BookingJourney from "@/components/work/manoratham/BookingJourney";
+import ScreenGallery from "@/components/work/manoratham/ScreenGallery";
 
 const OG_DESCRIPTION =
   "A one-week website design for a homely mountain villa stay in Dharamshala: minimalism, earthy tones, and emotion-driven storytelling from discovery to booking.";
@@ -38,12 +39,8 @@ export const metadata = {
 // (e.g. src: "/work/manoratham/hero.jpg"). Until then, warm placeholders show.
 type ShotDef = { src?: string; label: string; alt: string };
 const SHOTS: Record<string, ShotDef> = {
-  hero: { label: "Home / hero", alt: "Manoratham home page hero" },
-  story: { label: "The story", alt: "Manoratham story section" },
-  rooms: { label: "Rooms", alt: "Manoratham rooms page" },
-  gallery: { label: "Gallery", alt: "Manoratham gallery" },
-  booking: { label: "Booking", alt: "Manoratham booking screen" },
-  mobile: { label: "Mobile", alt: "Manoratham mobile view" },
+  hero: { label: "Home / hero", alt: "Manoratham home page hero", src: "https://i.postimg.cc/G2RpfcsM/home-hero.png" },
+  locality: { label: "Locality", alt: "Manoratham locality and surroundings", src: "https://i.postimg.cc/PxnLkW09/locality.png" },
 };
 
 const META = [
@@ -142,7 +139,16 @@ export default function ManorathamCaseStudy() {
               A homely villa stay tucked into the mountains of Dharamshala, given a website that feels like the place itself:{" "}
               <span className="italic text-rouge-soft">warm, cosy, and unhurried.</span>
             </p>
-            <dl className="mt-11 grid max-w-md grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+            <a
+              href="https://villa.manoratham.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-rouge/40 px-6 py-3 font-sans text-[12px] uppercase tracking-[0.16em] text-ink/85 transition-all duration-300 hover:border-rouge hover:bg-rouge/10 hover:text-white"
+            >
+              Visit the live site
+              <span aria-hidden="true">↗</span>
+            </a>
+            <dl className="mt-10 grid max-w-md grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
               {META.map((m) => (
                 <div key={m.label}>
                   <dt className="font-sans text-[10px] uppercase tracking-[0.2em] text-rouge-soft/70">{m.label}</dt>
@@ -202,7 +208,7 @@ export default function ManorathamCaseStudy() {
       </Wide>
       <Wide>
         <Reveal>
-          <TypeSpecimen />
+          <TypeTester />
         </Reveal>
       </Wide>
       <Reveal>
@@ -222,23 +228,7 @@ export default function ManorathamCaseStudy() {
       </Reveal>
       <Wide>
         <Reveal>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <BrowserFrame url="manoratham.in/story">
-              <Shot src={SHOTS.story.src} label={SHOTS.story.label} alt={SHOTS.story.alt} />
-            </BrowserFrame>
-            <BrowserFrame url="manoratham.in/rooms">
-              <Shot src={SHOTS.rooms.src} label={SHOTS.rooms.label} alt={SHOTS.rooms.alt} />
-            </BrowserFrame>
-            <BrowserFrame url="manoratham.in/gallery">
-              <Shot src={SHOTS.gallery.src} label={SHOTS.gallery.label} alt={SHOTS.gallery.alt} />
-            </BrowserFrame>
-            <BrowserFrame url="manoratham.in/book">
-              <Shot src={SHOTS.booking.src} label={SHOTS.booking.label} alt={SHOTS.booking.alt} />
-            </BrowserFrame>
-          </div>
-          <p className="mt-4 text-center font-sans text-[11px] italic text-ink/40">
-            Screenshots of the live Manoratham site.
-          </p>
+          <ScreenGallery />
         </Reveal>
       </Wide>
 
@@ -279,12 +269,23 @@ export default function ManorathamCaseStudy() {
             <A href="/reads/human-experience-vs-user-experience">emotional journey</A>
             {`, an invitation to experience the stillness and beauty of Dharamshala.`}
           </P>
+          <P>
+            {`See the finished experience for yourself: `}
+            <a
+              href="https://villa.manoratham.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-rouge-soft decoration-rouge/40 underline-offset-4 transition-colors hover:text-rouge hover:underline"
+            >
+              villa.manoratham.com ↗
+            </a>
+          </P>
         </Prose>
       </Reveal>
       <Wide>
         <Reveal>
-          <BrowserFrame url="manoratham.in">
-            <Shot src={SHOTS.hero.src} label="Full home page" alt="Manoratham full home page" ratioClass="aspect-[16/9]" />
+          <BrowserFrame url="villa.manoratham.com/locality">
+            <Shot src={SHOTS.locality.src} label={SHOTS.locality.label} alt={SHOTS.locality.alt} ratioClass="aspect-[16/9]" />
           </BrowserFrame>
         </Reveal>
       </Wide>

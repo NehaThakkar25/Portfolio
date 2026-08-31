@@ -8,6 +8,7 @@ import { WORK_CATEGORIES } from "@/lib/work-categories";
 import { WORK_PROJECTS, type WorkProject } from "@/lib/work-projects";
 import ChargingMapVisual from "@/components/work/mymotor/ChargingMapVisual";
 import HeroMock from "@/components/work/manoratham/HeroMock";
+import AtuvaCover from "@/components/work/atuva/AtuvaCover";
 
 // Gradient fallbacks for tiles without a cover image (indexed by position).
 const COVERS = [
@@ -26,6 +27,7 @@ const COVER_VISUAL: Record<string, React.ReactNode> = {
     <ChargingMapVisual className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" />
   ),
   manoratham: <HeroMock />,
+  atuva: <AtuvaCover />,
 };
 
 const ALL = "all";
