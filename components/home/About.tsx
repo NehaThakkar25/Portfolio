@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { profile } from "@/lib/content";
 
@@ -45,19 +45,19 @@ export default function About() {
 
           <h2 className="mt-7 max-w-[14ch] font-serif text-[clamp(30px,4.4vw,56px)] font-normal leading-[1.08] text-balance">
             {statement.split(" ").map((word, i) => (
-              <Reveal
-                key={i}
-                delay={i * 60}
-                className="mr-[0.28em] inline-block"
-              >
-                <span
-                  className={
-                    word.startsWith("obvious") ? "italic text-rouge-soft" : ""
-                  }
-                >
-                  {word}
-                </span>
-              </Reveal>
+              // Real space after each word so textContent reads as a sentence
+              // (crawlers and screen readers), while each word still animates.
+              <Fragment key={i}>
+                <Reveal delay={i * 60} className="inline-block">
+                  <span
+                    className={
+                      word.startsWith("obvious") ? "italic text-rouge-soft" : ""
+                    }
+                  >
+                    {word}
+                  </span>
+                </Reveal>{" "}
+              </Fragment>
             ))}
           </h2>
 
