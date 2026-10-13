@@ -210,20 +210,12 @@ export default async function PostPage({
 
           {/* author box */}
           <AuthorBox />
-
-          {/* related + categories, below the article when the rail is hidden */}
-          <div className="mt-16 border-t border-white/10 pt-10 xl:hidden">
-            <ArticleAside
-              related={related}
-              categories={categories}
-              currentCategory={post.category}
-            />
-          </div>
         </article>
 
-        {/* right rail (xl and up) */}
-        <aside className="hidden xl:block">
-          <div className="sticky top-28">
+        {/* related + categories: rendered once. A sticky rail on xl, and a
+            full-width block below the article on smaller screens. */}
+        <aside className="col-span-full mt-16 border-t border-white/10 pt-10 xl:col-span-1 xl:col-start-3 xl:mt-0 xl:border-t-0 xl:pt-0">
+          <div className="xl:sticky xl:top-28">
             <ArticleAside
               related={related}
               categories={categories}
