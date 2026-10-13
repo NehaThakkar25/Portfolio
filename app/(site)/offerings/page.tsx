@@ -5,13 +5,14 @@ import ServiceOrbit from "@/components/offerings/ServiceOrbit";
 import CinematicReel from "@/components/offerings/CinematicReel";
 import ScopeComposer from "@/components/offerings/ScopeComposer";
 import FaqSection from "@/components/reads/FaqSection";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Product Design Services in India | Neha Thakkar",
   description:
     "UX and UI design, audits, branding, and design systems. Explore product design services in India, built to turn ideas into products people love.",
-  alternates: { canonical: "/offerings" },
-};
+  path: "/offerings",
+});
 
 export default function OfferingsPage() {
   return (

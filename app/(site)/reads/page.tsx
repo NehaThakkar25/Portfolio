@@ -1,12 +1,13 @@
 import ReadsIndex from "@/components/reads/ReadsIndex";
 import { getReads } from "@/lib/reads";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Product Design Blog | Neha Thakkar",
   description:
     "Notes on UX thinking, design decisions, and product learnings. A product design blog by a designer building real products for startups and brands.",
-  alternates: { canonical: "/reads" },
-};
+  path: "/reads",
+});
 export const revalidate = 60;
 
 export default async function ReadsPage({

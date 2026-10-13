@@ -1,11 +1,12 @@
 import WorkGrid from "@/components/work/WorkGrid";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Product Design Portfolio in India | Neha Thakkar",
   description:
     "Case studies, UX audits, branding, and design systems. Browse a product design portfolio from India, built for startups and brands worldwide.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (

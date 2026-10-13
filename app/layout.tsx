@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Mulish } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
+import { buildMetadata } from "@/lib/metadata";
 import { personSchema, websiteSchema } from "@/lib/schema";
 import JsonLd from "@/components/seo/JsonLd";
 import "./globals.css";
@@ -32,23 +33,8 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title,
-  description,
-  alternates: { canonical: "/" },
   robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    title,
-    description,
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary",
-    title,
-    description,
-  },
+  ...buildMetadata({ title, description, path: "/" }),
 };
 
 export default function RootLayout({

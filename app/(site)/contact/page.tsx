@@ -2,13 +2,14 @@ import { profile } from "@/lib/content";
 import AmbientField from "@/components/home/AmbientField";
 import CopyEmail from "@/components/contact/CopyEmail";
 import ContactForm from "@/components/contact/ContactForm";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Hire a Product Designer | Neha Thakkar",
   description:
     "Have a project in mind? Hire a product designer for UX, UI, and product work. Based in India, working with startups and brands worldwide.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const EMAIL = "emailnehathakkar@gmail.com";
 
