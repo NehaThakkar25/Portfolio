@@ -157,6 +157,7 @@ export default async function PostPage({
               alt={profile.name}
               width={44}
               height={44}
+              sizes="44px"
               className="h-11 w-11 rounded-full object-cover"
             />
             <div>

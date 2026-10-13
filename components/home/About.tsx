@@ -95,7 +95,6 @@ export default function About() {
                 src="/neha-profile.avif"
                 alt="Neha Thakkar, product designer in India"
                 fill
-                priority
                 sizes="(max-width: 768px) 90vw, 40vw"
                 className="object-cover"
               />
