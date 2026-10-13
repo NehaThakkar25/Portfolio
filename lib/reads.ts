@@ -3,7 +3,15 @@ import { urlFor } from "@/sanity/lib/image";
 import { posts as seedPosts, type ReadCard } from "@/lib/content";
 
 export type Faq = { question: string; answer: string };
-export type ReadFull = ReadCard & { body?: unknown; publishedAt?: string; faqs?: Faq[] };
+export type ReadFull = ReadCard & {
+  body?: unknown;
+  publishedAt?: string;
+  updatedAt?: string;
+  faqs?: Faq[];
+  // JPG 1200x630 crop for og:image / twitter:image (link previews on LinkedIn,
+  // WhatsApp and Facebook do not reliably render Sanity's AVIF covers).
+  ogImageUrl?: string;
+};
 
 function fmtDate(iso?: string): string {
   if (!iso) return "";
@@ -19,7 +27,8 @@ const LIST_QUERY = `*[_type == "post" && defined(slug.current)] | order(publishe
 }`;
 
 const ONE_QUERY = `*[_type == "post" && slug.current == $slug][0]{
-  "slug": slug.current, title, excerpt, category, publishedAt, readTime, cover, body, faqs
+  "slug": slug.current, title, excerpt, category, publishedAt, readTime, cover, body, faqs,
+  "updatedAt": _updatedAt
 }`;
 
 const SLUGS_QUERY = `*[_type == "post" && defined(slug.current)].slug.current`;
@@ -34,6 +43,7 @@ type Raw = {
   cover?: Parameters<typeof urlFor>[0];
   body?: unknown;
   faqs?: Faq[];
+  updatedAt?: string;
 };
 
 /** All reads. Falls back to the local seed when Sanity is empty or unreachable. */
@@ -69,8 +79,12 @@ export async function getRead(slug: string): Promise<ReadFull | null> {
         date: fmtDate(d.publishedAt),
         readTime: d.readTime ?? "",
         coverUrl: d.cover ? urlFor(d.cover).width(1400).url() : undefined,
+        ogImageUrl: d.cover
+          ? urlFor(d.cover).width(1200).height(630).fit("crop").format("jpg").url()
+          : undefined,
         body: d.body,
         publishedAt: d.publishedAt,
+        updatedAt: d.updatedAt,
         faqs: d.faqs,
       };
     }

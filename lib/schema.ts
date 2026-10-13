@@ -64,10 +64,12 @@ export function blogPostingSchema(p: {
   excerpt: string;
   slug: string;
   category: string;
-  coverUrl?: string;
+  image?: string;
   publishedAt?: string;
+  updatedAt?: string;
 }) {
   const url = `${SITE_URL}/reads/${p.slug}`;
+  const abs = (u?: string) => (u && u.startsWith("/") ? `${SITE_URL}${u}` : u);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -77,8 +79,22 @@ export function blogPostingSchema(p: {
     mainEntityOfPage: url,
     articleSection: p.category,
     ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
-    ...(p.coverUrl ? { image: p.coverUrl } : {}),
+    ...(p.updatedAt ? { dateModified: p.updatedAt } : {}),
+    ...(p.image ? { image: abs(p.image) } : {}),
     author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
+export function breadcrumbSchema(crumbs: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: `${SITE_URL}${c.path}`,
+    })),
   };
 }

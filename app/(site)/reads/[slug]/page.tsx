@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getRead, getReads, getReadSlugs } from "@/lib/reads";
-import { blogPostingSchema, faqSchema } from "@/lib/schema";
+import { blogPostingSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 import { extractHeadings, type Heading } from "@/lib/toc";
 import { profile } from "@/lib/content";
 import JsonLd from "@/components/seo/JsonLd";
@@ -10,6 +10,7 @@ import PortableBody from "@/components/PortableBody";
 import TableOfContents from "@/components/reads/TableOfContents";
 import FaqSection from "@/components/reads/FaqSection";
 import ArticleAside from "@/components/reads/ArticleAside";
+import AuthorBox from "@/components/reads/AuthorBox";
 
 export const revalidate = 60;
 
@@ -26,6 +27,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getRead(slug);
   if (!post) return { title: "Reads | Neha Thakkar" };
+  // Prefer the post's own JPG crop; fall back to the branded default card so
+  // every post has a non-AVIF 1200x630 share image.
+  const ogImage = post.ogImageUrl ?? "/opengraph-image";
   return {
     title: post.title,
     description: post.excerpt,
@@ -35,12 +39,15 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       url: `/reads/${post.slug}`,
-      ...(post.coverUrl ? { images: [{ url: post.coverUrl }] } : {}),
+      ...(post.publishedAt ? { publishedTime: post.publishedAt } : {}),
+      ...(post.updatedAt ? { modifiedTime: post.updatedAt } : {}),
+      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
-      card: post.coverUrl ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
+      images: [ogImage],
     },
   };
 }
@@ -84,9 +91,17 @@ export default async function PostPage({
           excerpt: post.excerpt,
           slug: post.slug,
           category: post.category,
-          coverUrl: post.coverUrl,
+          image: post.ogImageUrl ?? "/opengraph-image",
           publishedAt: post.publishedAt,
+          updatedAt: post.updatedAt,
         })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Reads", path: "/reads" },
+          { name: post.title, path: `/reads/${post.slug}` },
+        ])}
       />
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
 
@@ -145,7 +160,11 @@ export default async function PostPage({
               className="h-11 w-11 rounded-full object-cover"
             />
             <div>
-              <p className="font-sans text-[14px] text-ink">{profile.name}</p>
+              <p className="font-sans text-[14px] text-ink">
+                <Link href="/" className="transition-colors hover:text-rouge">
+                  {profile.name}
+                </Link>
+              </p>
               <p className="font-sans text-[12px] text-ink/50">
                 {profile.role}
               </p>
@@ -188,6 +207,9 @@ export default async function PostPage({
 
           {/* per-post FAQs */}
           <FaqSection faqs={faqs} />
+
+          {/* author box */}
+          <AuthorBox />
 
           {/* related + categories, below the article when the rail is hidden */}
           <div className="mt-16 border-t border-white/10 pt-10 xl:hidden">
