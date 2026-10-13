@@ -17,10 +17,10 @@ export const profile = {
   location: "India",
   availability: "Open to select projects",
   email: "emailnehathakkar@gmail.com",
+  // Single source of truth for social profiles (footer + contact + sameAs
+  // schema all read from here). Only real, live profiles belong in this list.
   socials: [
-    { label: "LinkedIn", href: "https://linkedin.com/in/" },
-    { label: "Behance", href: "https://behance.net/" },
-    { label: "Dribbble", href: "https://dribbble.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/nehathakkar250304/" },
   ],
   // Shown in the hero marquee strip.
   skills: [

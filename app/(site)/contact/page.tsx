@@ -40,7 +40,7 @@ export default function ContactPage() {
                 key={s.label}
                 href={s.href}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="transition-colors hover:text-rouge"
               >
                 {s.label}

@@ -1,8 +1,10 @@
 import { SITE_URL, SITE_NAME } from "./site";
+import { profile } from "./content";
 
-// Public profiles that represent the same entity (helps Google/AI connect them).
-// Add Behance / Dribbble / X etc. here as you confirm the URLs.
-const SAME_AS = ["https://www.linkedin.com/in/nehathakkar250304/"];
+// Public profiles that represent the same entity (helps Google/AI connect them),
+// read from the single socials list in content.ts so they never drift from the
+// links shown in the footer and on the contact page.
+const SAME_AS = profile.socials.map((s) => s.href);
 
 export const personSchema = {
   "@context": "https://schema.org",
