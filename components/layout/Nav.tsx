@@ -29,7 +29,7 @@ export default function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b px-[5vw] py-6 transition-[transform,background-color,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         scrolled
-          ? "border-fg/10 bg-[var(--nav-bg)] backdrop-blur-lg"
+          ? "border-fg/15 bg-[var(--nav-bg)] shadow-[var(--nav-shadow)] backdrop-blur-lg"
           : "border-transparent bg-transparent"
       } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
     >
