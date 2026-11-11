@@ -45,6 +45,9 @@
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   --hero-card-bg: linear-gradient(150deg, rgba(64, 22, 38, 0.62), rgba(18, 7, 11, 0.42));
+  /* Compact shadow for cards inside tight/scrolling containers, where the big
+     ambient glass shadow would be clipped. */
+  --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 :root[data-theme="light"] {
@@ -65,6 +68,7 @@
   --glass-border: rgba(30, 13, 20, 0.12);
   --glass-shadow: 0 20px 55px rgba(30, 13, 20, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --hero-card-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.88), rgba(250, 244, 246, 0.66));
+  --card-shadow: 0 14px 34px rgba(30, 13, 20, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 /* Muted text is tuned for light-on-dark; on a light background the same

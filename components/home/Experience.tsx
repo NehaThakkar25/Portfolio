@@ -45,7 +45,7 @@ export default function Experience() {
         onPointerMove={onMove}
         onPointerUp={onUp}
         onPointerCancel={onUp}
-        className="relative -mr-[6vw] mt-14 flex cursor-grab gap-7 overflow-x-auto pb-4 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative -mr-[6vw] mt-14 flex cursor-grab gap-7 overflow-x-auto pb-12 -mb-6 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {/* horizontal rail */}
         <span
@@ -62,7 +62,7 @@ export default function Experience() {
             </span>
             <span className="absolute left-0 top-[41px] h-2.5 w-2.5 rounded-full bg-rouge shadow-[0_0_0_4px_rgba(232,80,111,0.15)]" />
 
-            <div className="glass flex-1 rounded-2xl px-6 py-6">
+            <div className="glass flex-1 rounded-2xl px-6 py-6" style={{ boxShadow: "var(--card-shadow)" }}>
               <h3 className="font-serif text-[22px] font-normal leading-snug text-ink">
                 {item.role}
               </h3>
