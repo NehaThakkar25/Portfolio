@@ -11,6 +11,10 @@
   --color-rouge: #e8506f;
   --color-rouge-soft: #e8a9b8;
   --color-ink: #f4ecef;
+  /* Neutral foreground for hairlines and subtle surfaces. Flips per theme, so
+     border-fg/10, bg-fg/[0.04], text-fg/55 read as light-on-dark or
+     dark-on-light automatically. */
+  --color-fg: #ffffff;
 
   --font-serif: var(--font-playfair), "Didot", Georgia, serif;
   --font-sans: var(--font-mulish), "Helvetica Neue", system-ui, sans-serif;
@@ -18,11 +22,50 @@
   --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ───────────────────────── Base ───────────────────────── */
-:root {
+/* ───────────────────────── Theme tokens ─────────────────────────
+   Dark is the default and is re-asserted for any explicitly dark subtree
+   (data-theme="dark"), so immersive, art-directed sections stay dark even
+   when the site is in light mode. Light values override on the root only. */
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
+  --color-ground: #0b0306;
+  --color-ink: #f4ecef;
+  --color-fg: #ffffff;
+  --color-rouge-soft: #e8a9b8;
+  --fg-rgb: 255 255 255;
+  --nav-bg: rgba(11, 3, 6, 0.55);
+  --chip-bg: rgba(20, 10, 14, 0.55);
+  --ambient:
+    radial-gradient(120% 80% at 80% -10%, rgba(232, 80, 111, 0.12), rgba(232, 80, 111, 0) 60%),
+    radial-gradient(100% 70% at 0% 100%, rgba(123, 45, 67, 0.22), rgba(123, 45, 67, 0) 60%),
+    var(--color-ground);
+  --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015));
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --hero-card-bg: linear-gradient(150deg, rgba(64, 22, 38, 0.62), rgba(18, 7, 11, 0.42));
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ground: #f6f1f2;
+  --color-ink: #241019;
+  --color-fg: #241019;
+  --color-rouge-soft: #b23a5a;
+  --fg-rgb: 36 16 25;
+  --nav-bg: rgba(246, 241, 242, 0.72);
+  --chip-bg: rgba(255, 255, 255, 0.6);
+  --ambient:
+    radial-gradient(120% 80% at 80% -10%, rgba(232, 80, 111, 0.08), rgba(232, 80, 111, 0) 60%),
+    radial-gradient(100% 70% at 0% 100%, rgba(154, 45, 79, 0.07), rgba(154, 45, 79, 0) 60%),
+    var(--color-ground);
+  --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.5));
+  --glass-border: rgba(36, 16, 25, 0.1);
+  --glass-shadow: 0 20px 55px rgba(36, 16, 25, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --hero-card-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(250, 244, 246, 0.64));
+}
+
+/* ───────────────────────── Base ───────────────────────── */
 html {
   background: var(--color-ground);
 }
@@ -35,10 +78,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(120% 80% at 80% -10%, rgba(232, 80, 111, 0.12), rgba(232, 80, 111, 0) 60%),
-    radial-gradient(100% 70% at 0% 100%, rgba(123, 45, 67, 0.22), rgba(123, 45, 67, 0) 60%),
-    var(--color-ground);
+  background: var(--ambient);
 }
 
 body {
@@ -70,17 +110,26 @@ body {
 /* ───────────────────────── Reusable pieces ───────────────────────── */
 /* Live-blur glass: only safe over a STATIC background (e.g. Credentials). */
 .glass {
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   backdrop-filter: blur(20px);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: var(--glass-shadow);
 }
 
 /* Fake-glass for over the ANIMATED hero canvas, no per-frame backdrop re-blur. */
 .hero-card {
-  background: linear-gradient(150deg, rgba(64, 22, 38, 0.62), rgba(18, 7, 11, 0.42));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: var(--hero-card-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Ease the ground + text when the theme flips (the toggle), without animating
+   every element's transitions. */
+html {
+  transition: background-color 0.4s var(--ease-lux);
+}
+body {
+  transition: color 0.4s var(--ease-lux);
 }
 
 .grain {

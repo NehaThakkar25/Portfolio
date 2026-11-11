@@ -49,12 +49,12 @@ export default function ScopeComposer() {
               className={`group relative rounded-2xl border p-5 text-left transition-all duration-300 ${
                 on
                   ? "border-rouge bg-rouge/10 shadow-[0_0_30px_rgba(232,80,111,0.18)]"
-                  : "border-white/12 bg-white/[0.03] hover:-translate-y-0.5 hover:border-rouge/50"
+                  : "border-fg/12 bg-fg/[0.03] hover:-translate-y-0.5 hover:border-rouge/50"
               }`}
             >
               <span
                 className={`absolute right-4 top-4 grid h-5 w-5 place-items-center rounded-full border text-[11px] transition ${
-                  on ? "border-rouge bg-rouge text-white" : "border-white/25 text-transparent"
+                  on ? "border-rouge bg-rouge text-white" : "border-fg/25 text-transparent"
                 }`}
               >
                 ✓
@@ -70,8 +70,8 @@ export default function ScopeComposer() {
       </div>
 
       <aside
-        className="flex flex-col rounded-[20px] border border-white/12 p-6"
-        style={{ background: "linear-gradient(160deg, rgba(64,22,38,.5), rgba(18,7,11,.4))" }}
+        className="flex flex-col rounded-[20px] border border-fg/12 p-6"
+        style={{ background: "var(--hero-card-bg)" }}
       >
         {arr.length === 0 ? (
           <div className="m-auto text-center font-serif text-[20px] italic leading-relaxed text-ink/40">
@@ -89,7 +89,7 @@ export default function ScopeComposer() {
                 </span>
               ))}
             </div>
-            <div className="grid grid-cols-3 gap-2.5 border-y border-white/10 py-4 text-center">
+            <div className="grid grid-cols-3 gap-2.5 border-y border-fg/10 py-4 text-center">
               <div>
                 <b className="block text-[30px] font-semibold tabular-nums">{estimate()}</b>
                 <span className="text-[9.5px] uppercase tracking-[0.14em] text-ink/45">weeks est.</span>

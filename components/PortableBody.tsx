@@ -64,7 +64,7 @@ const components: PortableTextComponents = {
         <img
           src={urlFor(value as SanityImageSource).width(1200).url()}
           alt={value?.alt || ""}
-          className="my-8 w-full rounded-xl border border-white/10"
+          className="my-8 w-full rounded-xl border border-fg/10"
         />
       ) : null,
     quote: ({ value }) =>
@@ -78,10 +78,10 @@ const components: PortableTextComponents = {
       if (!rows.length) return null;
       const [head, ...body] = rows;
       return (
-        <div className="my-8 overflow-x-auto rounded-xl border border-white/12">
+        <div className="my-8 overflow-x-auto rounded-xl border border-fg/12">
           <table className="w-full border-collapse text-left text-[15px]">
             <thead>
-              <tr className="border-b border-white/12 bg-white/[0.04]">
+              <tr className="border-b border-fg/12 bg-fg/[0.04]">
                 {(head.cells ?? []).map((cell, i) => (
                   <th key={i} className="px-4 py-3 font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-rouge-soft">
                     {cell}
@@ -91,7 +91,7 @@ const components: PortableTextComponents = {
             </thead>
             <tbody>
               {body.map((row, r) => (
-                <tr key={row._key ?? r} className="border-b border-white/8 last:border-0">
+                <tr key={row._key ?? r} className="border-b border-fg/8 last:border-0">
                   {(row.cells ?? []).map((cell, c) => (
                     <td key={c} className="px-4 py-3 align-top text-ink/75">
                       {cell}

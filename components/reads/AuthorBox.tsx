@@ -8,7 +8,7 @@ export default function AuthorBox() {
   const linkedIn = profile.socials.find((s) => s.label === "LinkedIn")?.href;
 
   return (
-    <aside className="mt-16 rounded-2xl border border-white/10 bg-white/[0.02] p-7">
+    <aside className="mt-16 rounded-2xl border border-fg/10 bg-fg/[0.02] p-7">
       <div className="flex items-start gap-5">
         <Image
           src="/neha-profile.avif"

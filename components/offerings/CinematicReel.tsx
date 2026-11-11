@@ -70,7 +70,7 @@ export default function CinematicReel() {
             </p>
             <div className="relative mt-6 flex flex-wrap gap-2">
               {(s.deliverables ?? []).map((d) => (
-                <span key={d} className="rounded-full border border-white/14 px-3.5 py-1.5 text-[12px] text-ink/70">
+                <span key={d} className="rounded-full border border-fg/14 px-3.5 py-1.5 text-[12px] text-ink/70">
                   {d}
                 </span>
               ))}
@@ -85,18 +85,18 @@ export default function CinematicReel() {
           type="button"
           onClick={() => by(-1)}
           aria-label="Previous"
-          className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-ink transition-colors hover:border-rouge hover:text-rouge"
+          className="grid h-11 w-11 place-items-center rounded-full border border-fg/20 text-ink transition-colors hover:border-rouge hover:text-rouge"
         >
           ←
         </button>
-        <div className="h-0.5 w-40 overflow-hidden rounded bg-white/15">
+        <div className="h-0.5 w-40 overflow-hidden rounded bg-fg/15">
           <div className="h-full bg-rouge transition-[width] duration-200" style={{ width: `${progress * 100}%` }} />
         </div>
         <button
           type="button"
           onClick={() => by(1)}
           aria-label="Next"
-          className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-ink transition-colors hover:border-rouge hover:text-rouge"
+          className="grid h-11 w-11 place-items-center rounded-full border border-fg/20 text-ink transition-colors hover:border-rouge hover:text-rouge"
         >
           →
         </button>

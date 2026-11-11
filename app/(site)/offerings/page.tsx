@@ -39,7 +39,7 @@ export default function OfferingsPage() {
       </section>
 
       {/* CINEMATIC REEL */}
-      <section className="border-t border-white/10 py-[6vh]">
+      <section className="border-t border-fg/10 py-[6vh]">
         <div className="mb-6 px-[6vw]">
           <Reveal>
             <span className="eyebrow">Product design services</span>
@@ -52,7 +52,7 @@ export default function OfferingsPage() {
       </section>
 
       {/* PROCESS */}
-      <section className="border-t border-white/10 px-[6vw] py-[14vh]">
+      <section className="border-t border-fg/10 px-[6vw] py-[14vh]">
         <Reveal>
           <span className="eyebrow">How we work</span>
           <h2 className="mt-5 font-serif text-[clamp(30px,4.4vw,52px)] font-normal">
@@ -62,7 +62,7 @@ export default function OfferingsPage() {
         <div className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, i) => (
             <Reveal key={step.title} delay={i * 80}>
-              <div className="border-t border-white/10 pt-5">
+              <div className="border-t border-fg/10 pt-5">
                 <span className="font-serif text-[clamp(26px,3vw,38px)] italic text-rouge-soft">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -75,7 +75,7 @@ export default function OfferingsPage() {
       </section>
 
       {/* WAYS TO WORK: the scope composer */}
-      <section className="border-t border-white/10 px-[6vw] py-[14vh]">
+      <section className="border-t border-fg/10 px-[6vw] py-[14vh]">
         <Reveal>
           <span className="eyebrow">Ways to work</span>
           <h2 className="mt-4 font-serif text-[clamp(28px,4.4vw,52px)] font-normal">
@@ -92,14 +92,14 @@ export default function OfferingsPage() {
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-white/10 px-[6vw] py-[8vh]">
+      <section className="border-t border-fg/10 px-[6vw] py-[8vh]">
         <div className="mx-auto max-w-3xl">
           <FaqSection faqs={offeringsFaqs} />
         </div>
       </section>
 
       {/* CLOSING CTA */}
-      <section className="border-t border-white/10 px-[6vw] py-[18vh] text-center">
+      <section className="border-t border-fg/10 px-[6vw] py-[18vh] text-center">
         <Reveal>
           <h2 className="mx-auto max-w-3xl font-serif text-[clamp(36px,6vw,72px)] font-normal italic leading-[1.05]">
             Let&rsquo;s build something considered.

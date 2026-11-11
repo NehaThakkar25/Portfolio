@@ -18,7 +18,7 @@ export default function Credentials() {
         {/* continuous gradient rail */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 left-0 top-1.5 w-px bg-white/15"
+          className="pointer-events-none absolute bottom-3 left-0 top-1.5 w-px bg-fg/15"
         />
 
         {/* education */}

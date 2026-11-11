@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navLinks } from "@/lib/content";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -28,7 +29,7 @@ export default function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b px-[5vw] py-6 transition-[transform,background-color,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         scrolled
-          ? "border-white/10 bg-[rgba(11,3,6,0.55)] backdrop-blur-lg"
+          ? "border-fg/10 bg-[var(--nav-bg)] backdrop-blur-lg"
           : "border-transparent bg-transparent"
       } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
     >
@@ -51,27 +52,30 @@ export default function Nav() {
         />
       </Link>
 
-      <nav className="flex gap-7 text-[11px] font-medium uppercase tracking-[0.22em]">
-        {navLinks.slice(1).map((link) => {
-          const active = pathname === link.href;
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`relative transition-colors hover:text-ink ${
-                active ? "text-ink" : "text-ink/55"
-              }`}
-            >
-              {link.label}
-              <span
-                className={`absolute -bottom-1.5 left-0 h-px bg-rouge transition-all duration-300 ${
-                  active ? "w-full" : "w-0"
+      <div className="flex items-center gap-5 md:gap-6">
+        <nav className="flex gap-7 text-[11px] font-medium uppercase tracking-[0.22em]">
+          {navLinks.slice(1).map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`relative transition-colors hover:text-ink ${
+                  active ? "text-ink" : "text-ink/55"
                 }`}
-              />
-            </Link>
-          );
-        })}
-      </nav>
+              >
+                {link.label}
+                <span
+                  className={`absolute -bottom-1.5 left-0 h-px bg-rouge transition-all duration-300 ${
+                    active ? "w-full" : "w-0"
+                  }`}
+                />
+              </Link>
+            );
+          })}
+        </nav>
+        <ThemeToggle />
+      </div>
     </header>
   );
 }

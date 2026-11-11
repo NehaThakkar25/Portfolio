@@ -55,7 +55,7 @@ export default function ReadsIndex({
                 className={`flex items-center justify-between gap-3 rounded-full px-4 py-2 text-left text-[13px] transition-colors duration-300 lg:rounded-none lg:border-l lg:px-3 ${
                   on
                     ? "bg-rouge/10 text-ink lg:border-rouge lg:bg-transparent"
-                    : "text-ink/55 hover:text-ink lg:border-white/10"
+                    : "text-ink/55 hover:text-ink lg:border-fg/10"
                 }`}
               >
                 <span>{c.name}</span>

@@ -123,7 +123,7 @@ export default async function PostPage({
           </Link>
 
           {/* banner */}
-          <div className="relative mt-8 aspect-[16/9] w-full max-w-[1200px] overflow-hidden rounded-2xl border border-white/10">
+          <div className="relative mt-8 aspect-[16/9] w-full max-w-[1200px] overflow-hidden rounded-2xl border border-fg/10">
             {post.coverUrl ? (
               <Image
                 src={post.coverUrl}
@@ -188,7 +188,7 @@ export default async function PostPage({
             {post.readTime && <span>{post.readTime}</span>}
           </div>
 
-          <hr className="my-10 border-t border-white/10" />
+          <hr className="my-10 border-t border-fg/10" />
 
           {/* mobile contents */}
           {tocHeadings.length > 0 && (
@@ -215,7 +215,7 @@ export default async function PostPage({
 
         {/* related + categories: rendered once. A sticky rail on xl, and a
             full-width block below the article on smaller screens. */}
-        <aside className="col-span-full mt-16 border-t border-white/10 pt-10 xl:col-span-1 xl:col-start-3 xl:mt-0 xl:border-t-0 xl:pt-0">
+        <aside className="col-span-full mt-16 border-t border-fg/10 pt-10 xl:col-span-1 xl:col-start-3 xl:mt-0 xl:border-t-0 xl:pt-0">
           <div className="xl:sticky xl:top-28">
             <ArticleAside
               related={related}

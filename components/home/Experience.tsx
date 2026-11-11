@@ -50,7 +50,7 @@ export default function Experience() {
         {/* horizontal rail */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-1 right-1 top-[46px] h-px bg-white/15"
+          className="pointer-events-none absolute left-1 right-1 top-[46px] h-px bg-fg/15"
         />
         {experience.map((item, i) => (
           <li

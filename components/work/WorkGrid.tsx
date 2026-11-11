@@ -53,7 +53,7 @@ export default function WorkGrid() {
               className={`rounded-full border px-4 py-2 font-sans text-[12px] uppercase tracking-[0.14em] transition-all duration-300 ${
                 selected
                   ? "border-rouge bg-rouge/10 text-white shadow-[0_0_24px_rgba(232,80,111,0.25)]"
-                  : "border-white/12 text-ink/55 hover:border-rouge/40 hover:text-ink"
+                  : "border-fg/12 text-ink/55 hover:border-rouge/40 hover:text-ink"
               }`}
             >
               {t.title}
@@ -64,7 +64,7 @@ export default function WorkGrid() {
 
       {/* tiles */}
       {shown.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-12 text-center">
+        <div className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-12 text-center">
           <p className="font-serif text-[22px] italic text-ink/70">Coming soon.</p>
           <p className="mt-3 font-sans text-[13px] uppercase tracking-[0.18em] text-ink/40">
             New {titleForCategory(active).toLowerCase()} are on the way.

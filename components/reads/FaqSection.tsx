@@ -8,16 +8,16 @@ export default function FaqSection({ faqs }: { faqs: Faq[] }) {
   if (!faqs?.length) return null;
 
   return (
-    <section id="faqs" className="mt-16 scroll-mt-28 border-t border-white/10 pt-12">
+    <section id="faqs" className="mt-16 scroll-mt-28 border-t border-fg/10 pt-12">
       <h2 className="mb-7 font-serif text-[clamp(26px,3.2vw,34px)] font-normal text-ink">
         Frequently asked questions
       </h2>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-fg/10">
         {faqs.map((f, i) => {
           const on = open === i;
           return (
-            <div key={i} className="border-b border-white/10">
+            <div key={i} className="border-b border-fg/10">
               <button
                 type="button"
                 onClick={() => setOpen(on ? null : i)}

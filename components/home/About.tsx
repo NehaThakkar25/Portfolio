@@ -72,7 +72,7 @@ export default function About() {
               {profile.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-[12px] tracking-[0.04em] text-ink/75"
+                  className="rounded-full border border-fg/12 bg-fg/[0.03] px-4 py-2 text-[12px] tracking-[0.04em] text-ink/75"
                 >
                   {tool}
                 </span>
@@ -89,7 +89,7 @@ export default function About() {
 
         {/* Portrait: square source filled into the 4/5 frame, end to end */}
         <Reveal delay={120}>
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/12">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-fg/12">
             <div ref={portraitRef} className="absolute inset-[-8%]">
               <Image
                 src="/neha-profile.avif"

@@ -45,9 +45,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${playfair.variable} ${mulish.variable} h-full`}
     >
       <body className="min-h-full">
+        {/* Apply the saved theme before paint (default dark), and always force
+            dark on immersive case-study routes, so there is no flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var p=location.pathname;var forced=/^\\/work\\/[^\\/]+/.test(p);var t=forced?'dark':(localStorage.getItem('theme')||'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();",
+          }}
+        />
         <JsonLd data={personSchema} />
         <JsonLd data={websiteSchema} />
         {children}

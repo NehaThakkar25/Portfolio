@@ -3,7 +3,7 @@ import { profile } from "@/lib/content";
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/10 px-[5vw] py-12">
+    <footer className="relative z-10 border-t border-fg/10 px-[5vw] py-12">
       <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
         <Link href="/" aria-label={`${profile.name}, home`} className="text-ink transition-colors hover:text-rouge">
           <span

@@ -44,7 +44,7 @@ export default function IntroReveal() {
             </Link>
             <Link
               href="/contact"
-              className="rounded-full border border-white/25 px-7 py-[15px] font-sans text-[11px] uppercase tracking-[0.18em] text-ink/85 transition-colors duration-300 hover:border-rouge hover:text-ink"
+              className="rounded-full border border-fg/25 px-7 py-[15px] font-sans text-[11px] uppercase tracking-[0.18em] text-ink/85 transition-colors duration-300 hover:border-rouge hover:text-ink"
             >
               Get in touch
             </Link>
@@ -56,7 +56,7 @@ export default function IntroReveal() {
             {stats.map((s, i) => (
               <div
                 key={s.label}
-                className={`min-w-0 ${i > 0 ? "border-l border-white/10 pl-6" : ""}`}
+                className={`min-w-0 ${i > 0 ? "border-l border-fg/10 pl-6" : ""}`}
               >
                 <dt className="font-sans text-[clamp(24px,2.8vw,36px)] font-semibold leading-none tracking-tight text-ink tabular-nums">
                   <CountUp value={s.value} />

@@ -151,6 +151,7 @@ export default function RoomOfDecisions() {
 
   return (
     <section
+      data-theme="dark"
       className="fixed inset-0 z-[55] overflow-hidden bg-ground"
       style={{
         opacity: leaving ? 0 : 1,

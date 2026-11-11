@@ -74,7 +74,7 @@ export default function TableOfContents({
                   } ${
                     explored
                       ? "border-rouge text-rouge-soft"
-                      : "border-white/10 text-ink/40 hover:text-ink/70"
+                      : "border-fg/10 text-ink/40 hover:text-ink/70"
                   }`}
                 >
                   {h.text}
@@ -88,7 +88,7 @@ export default function TableOfContents({
   }
 
   return (
-    <div className="mb-10 overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
+    <div className="mb-10 overflow-hidden rounded-xl border border-fg/10 bg-fg/[0.03]">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

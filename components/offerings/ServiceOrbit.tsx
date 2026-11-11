@@ -126,8 +126,8 @@ export default function ServiceOrbit() {
               top: `${st.y}%`,
               width: `${st.s}px`,
               height: `${st.s}px`,
-              background: st.rouge ? "var(--color-rouge)" : "rgba(244,236,239,.85)",
-              boxShadow: st.rouge ? "0 0 6px rgba(232,80,111,.7)" : "0 0 5px rgba(244,236,239,.5)",
+              background: st.rouge ? "var(--color-rouge)" : "rgb(var(--fg-rgb)/0.85)",
+              boxShadow: st.rouge ? "0 0 6px rgba(232,80,111,.7)" : "0 0 5px rgb(var(--fg-rgb)/0.5)",
               ["--d" as string]: `${st.dur}s`,
               ["--dl" as string]: `${st.delay}s`,
             } as React.CSSProperties
@@ -139,7 +139,7 @@ export default function ServiceOrbit() {
         <span
           key={idx}
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-fg/10"
           style={{ width: `${r.rf * 200}%`, height: `${r.rf * 200}%` }}
         />
       ))}
@@ -174,7 +174,7 @@ export default function ServiceOrbit() {
           className={`absolute left-0 top-0 whitespace-nowrap rounded-full border px-5 py-2.5 font-serif text-[17px] transition-[opacity,border-color,color,box-shadow] duration-300 ${
             sel === i
               ? "border-rouge text-white shadow-[0_0_30px_rgba(232,80,111,.45)]"
-              : "border-rouge/20 bg-[rgba(20,10,14,.55)] text-ink/85 shadow-[0_0_18px_rgba(232,80,111,.12)] hover:border-rouge hover:text-white hover:shadow-[0_0_28px_rgba(232,80,111,.4)]"
+              : "border-rouge/20 bg-[var(--chip-bg)] text-ink/85 shadow-[0_0_18px_rgba(232,80,111,.12)] hover:border-rouge hover:text-white hover:shadow-[0_0_28px_rgba(232,80,111,.4)]"
           }`}
         >
           {s.name}
@@ -183,10 +183,10 @@ export default function ServiceOrbit() {
 
       <div
         data-detail
-        className={`absolute left-1/2 top-1/2 w-[min(360px,86%)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/14 p-6 text-center transition-all duration-500 ${
+        className={`absolute left-1/2 top-1/2 w-[min(360px,86%)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-fg/14 p-6 text-center transition-all duration-500 ${
           sel !== null ? "visible scale-100 opacity-100" : "invisible scale-90 opacity-0"
         }`}
-        style={{ background: "linear-gradient(160deg, rgba(64,22,38,.85), rgba(18,7,11,.8))", backdropFilter: "blur(8px)" }}
+        style={{ background: "var(--hero-card-bg)", backdropFilter: "blur(8px)" }}
       >
         {sel !== null && (
           <>
@@ -202,7 +202,7 @@ export default function ServiceOrbit() {
             </ul>
             <button
               onClick={() => setSel(null)}
-              className="mt-5 rounded-full border border-white/25 px-5 py-2 text-[10px] uppercase tracking-[0.16em] text-ink/85 transition-colors hover:border-rouge hover:text-ink"
+              className="mt-5 rounded-full border border-fg/25 px-5 py-2 text-[10px] uppercase tracking-[0.16em] text-ink/85 transition-colors hover:border-rouge hover:text-ink"
             >
               Close
             </button>

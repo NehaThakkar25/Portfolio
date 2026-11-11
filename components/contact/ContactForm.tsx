@@ -6,7 +6,7 @@ const FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || "";
 const EMAIL = "emailnehathakkar@gmail.com";
 
 const inputCls =
-  "rounded-xl border border-white/12 bg-white/[0.03] px-4 py-3.5 font-sans text-[15px] text-ink placeholder:text-ink/35 transition-colors focus:border-rouge focus:outline-none";
+  "rounded-xl border border-fg/12 bg-fg/[0.03] px-4 py-3.5 font-sans text-[15px] text-ink placeholder:text-ink/35 transition-colors focus:border-rouge focus:outline-none";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
@@ -55,7 +55,7 @@ export default function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 rounded-full border border-white/25 px-6 py-2.5 font-sans text-[11px] uppercase tracking-[0.16em] text-ink/85 transition-colors hover:border-rouge hover:text-ink"
+          className="mt-6 rounded-full border border-fg/25 px-6 py-2.5 font-sans text-[11px] uppercase tracking-[0.16em] text-ink/85 transition-colors hover:border-rouge hover:text-ink"
         >
           Send another
         </button>

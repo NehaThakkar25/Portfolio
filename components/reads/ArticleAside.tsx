@@ -46,7 +46,7 @@ export default function ArticleAside({
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] transition-colors duration-300 ${
                     on
                       ? "border-rouge/50 bg-rouge/10 text-rouge-soft"
-                      : "border-white/12 text-ink/60 hover:border-white/30 hover:text-ink"
+                      : "border-fg/12 text-ink/60 hover:border-fg/30 hover:text-ink"
                   }`}
                 >
                   {c.name}
