@@ -86,7 +86,7 @@ function A({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 function Rule() {
-  return <div className="mx-auto my-[7vh] h-px max-w-[720px] bg-white/8" />;
+  return <div className="mx-auto my-[7vh] h-px max-w-[720px] bg-fg/8" />;
 }
 
 const MODULE_PARTS = [
@@ -162,7 +162,7 @@ export default function MyMotorCaseStudy() {
       <Wide>
         <Reveal>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="rounded-2xl border border-fg/10 bg-fg/[0.02] p-6">
               <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-ink/45">The rival</span>
               <h4 className="mt-2 font-serif text-[20px] text-ink">A standalone charging app</h4>
               <p className="mt-2 text-[14px] leading-relaxed text-ink/60">{`Its entire reason to exist is charging. It can demand full attention and assume that is why you opened it.`}</p>
@@ -219,7 +219,7 @@ export default function MyMotorCaseStudy() {
       <Wide>
         <Reveal>
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="rounded-2xl border border-fg/10 bg-fg/[0.02] p-6">
               <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-rouge-soft/70">The module</span>
               <div className="mt-4 flex flex-wrap gap-2">
                 {MODULE_PARTS.map((m) => (
@@ -227,11 +227,11 @@ export default function MyMotorCaseStudy() {
                 ))}
               </div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="rounded-2xl border border-fg/10 bg-fg/[0.02] p-6">
               <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-ink/45">The work</span>
               <div className="mt-4 flex flex-wrap gap-2">
                 {THE_WORK.map((m) => (
-                  <span key={m} className="rounded-full border border-white/12 px-3 py-1.5 text-[12.5px] text-ink/65">{m}</span>
+                  <span key={m} className="rounded-full border border-fg/12 px-3 py-1.5 text-[12.5px] text-ink/65">{m}</span>
                 ))}
               </div>
             </div>
@@ -348,7 +348,7 @@ export default function MyMotorCaseStudy() {
         <Reveal>
           <div className="grid gap-4 sm:grid-cols-2">
             {SUPPORTING.map((c, i) => (
-              <div key={c.name} className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+              <div key={c.name} className="rounded-2xl border border-fg/10 bg-fg/[0.02] p-6">
                 <span className="font-serif text-[15px] italic text-rouge-soft">{String(i + 1).padStart(2, "0")}</span>
                 <h4 className="mt-2 font-serif text-[21px] text-ink">{c.name}</h4>
                 <p className="mt-2 text-[14px] leading-relaxed text-ink/60">{c.body}</p>
@@ -377,15 +377,15 @@ export default function MyMotorCaseStudy() {
         <Reveal>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="flex aspect-[3/4] flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-b from-wine-800/40 to-wine-900/30 p-4">
+              <div key={i} className="flex aspect-[3/4] flex-col justify-between rounded-2xl border border-fg/10 bg-gradient-to-b from-wine-800/40 to-wine-900/30 p-4">
                 <span className="font-serif text-[15px] italic text-rouge-soft">{String(i + 1).padStart(2, "0")}</span>
                 <div className="space-y-1.5">
-                  <span className="block h-1.5 w-3/4 rounded-full bg-white/15" />
-                  <span className="block h-1.5 w-1/2 rounded-full bg-white/10" />
+                  <span className="block h-1.5 w-3/4 rounded-full bg-fg/15" />
+                  <span className="block h-1.5 w-1/2 rounded-full bg-fg/10" />
                 </div>
                 <div className="flex gap-1.5">
                   {[0, 1, 2, 3].map((d) => (
-                    <span key={d} className={`h-1.5 rounded-full ${d === i ? "w-4 bg-rouge" : "w-1.5 bg-white/20"}`} />
+                    <span key={d} className={`h-1.5 rounded-full ${d === i ? "w-4 bg-rouge" : "w-1.5 bg-fg/20"}`} />
                   ))}
                 </div>
               </div>
@@ -454,7 +454,7 @@ export default function MyMotorCaseStudy() {
         <div className="grid gap-4 sm:grid-cols-2">
           {LESSONS.map((l, i) => (
             <Reveal key={l.lead} delay={(i % 2) * 80}>
-              <div className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+              <div className="h-full rounded-2xl border border-fg/10 bg-fg/[0.02] p-6">
                 <span className="font-serif text-[15px] italic text-rouge-soft">{String(i + 1).padStart(2, "0")}</span>
                 <h4 className="mt-2 font-serif text-[19px] leading-snug text-ink">{l.lead}</h4>
                 <p className="mt-2 text-[14px] leading-relaxed text-ink/60">{l.body}</p>
@@ -500,7 +500,7 @@ export default function MyMotorCaseStudy() {
 
       {/* closing CTA */}
       <Wide>
-        <div className="mt-[6vh] flex flex-col items-center gap-6 border-t border-white/10 pt-[7vh] text-center">
+        <div className="mt-[6vh] flex flex-col items-center gap-6 border-t border-fg/10 pt-[7vh] text-center">
           <h2 className="max-w-2xl font-serif text-[clamp(28px,4.5vw,48px)] font-normal italic leading-[1.1]">
             Like the way I think through a problem?
           </h2>

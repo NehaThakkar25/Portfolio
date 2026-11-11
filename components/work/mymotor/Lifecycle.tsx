@@ -37,10 +37,10 @@ export default function Lifecycle() {
   const s = STEPS[sel];
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+    <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
       {/* stepper */}
       <div className="relative">
-        <div className="absolute left-[8%] right-[8%] top-5 h-px bg-white/12" />
+        <div className="absolute left-[8%] right-[8%] top-5 h-px bg-fg/12" />
         <div
           className="absolute left-[8%] top-5 h-px bg-rouge transition-all duration-500"
           style={{ width: `${(sel / (STEPS.length - 1)) * 84}%` }}
@@ -57,7 +57,7 @@ export default function Lifecycle() {
                       ? "border-rouge bg-rouge text-white shadow-[0_0_22px_rgba(232,80,111,0.45)]"
                       : done
                         ? "border-rouge/50 bg-rouge/15 text-rouge-soft"
-                        : "border-white/20 bg-ground text-ink/60 group-hover:border-rouge/50"
+                        : "border-fg/20 bg-ground text-ink/60 group-hover:border-rouge/50"
                   }`}
                 >
                   {i + 1}
@@ -87,7 +87,7 @@ export default function Lifecycle() {
 
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {/* happy path */}
-            <div className="rounded-2xl border border-white/8 bg-black/20 p-5">
+            <div className="rounded-2xl border border-fg/8 bg-fg/[0.05] p-5">
               <div className="mb-4 flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.16em] text-ink/60">
                 <span className="h-2 w-2 rounded-full bg-[#57d9a3]" /> The normal path
               </div>

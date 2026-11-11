@@ -173,7 +173,7 @@ export default function ServiceOrbit() {
           }}
           className={`absolute left-0 top-0 whitespace-nowrap rounded-full border px-5 py-2.5 font-serif text-[17px] transition-[opacity,border-color,color,box-shadow] duration-300 ${
             sel === i
-              ? "border-rouge text-white shadow-[0_0_30px_rgba(232,80,111,.45)]"
+              ? "border-rouge text-ink shadow-[0_0_30px_rgba(232,80,111,.45)]"
               : "border-rouge/20 bg-[var(--chip-bg)] text-ink/85 shadow-[0_0_18px_rgba(232,80,111,.12)] hover:border-rouge hover:text-white hover:shadow-[0_0_28px_rgba(232,80,111,.4)]"
           }`}
         >

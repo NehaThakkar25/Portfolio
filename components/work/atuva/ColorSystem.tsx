@@ -40,7 +40,7 @@ export default function ColorSystem() {
   return (
     <div className="space-y-8">
       {/* Primary: Atuva Plum */}
-      <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+      <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
         <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-ink/55">Primary · Atuva Plum</span>
         <div className="mt-5 grid gap-6 sm:grid-cols-[0.8fr_1.2fr]">
           {/* feature */}
@@ -80,7 +80,7 @@ export default function ColorSystem() {
       </div>
 
       {/* Secondary: fruit Heroes */}
-      <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+      <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-ink/55">Secondary · Fruit Heroes</span>
           <span className="font-sans text-[11px] italic text-ink/40">One Hero per pack, never two.</span>
@@ -116,7 +116,7 @@ export default function ColorSystem() {
       </div>
 
       {/* Neutrals: rosy sands */}
-      <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+      <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-ink/55">Neutrals · Rosy sands</span>
           <span className="font-sans text-[11px] italic text-ink/40">Rosy, not beige, they sit on the plum side of the arc.</span>

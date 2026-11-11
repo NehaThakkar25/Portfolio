@@ -9,7 +9,7 @@ export default function Personality() {
   const passes = count >= 3;
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+    <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-ink/55">Five traits</span>
         <span className="font-sans text-[11px] italic text-ink/40">Carry at least three, or it isn&rsquo;t Atuva yet.</span>

@@ -14,7 +14,8 @@ export default function Shot({
 }) {
   return (
     <div
-      className={`relative w-full ${ratioClass} overflow-hidden rounded-2xl border border-white/10`}
+      data-theme="dark"
+      className={`relative w-full ${ratioClass} overflow-hidden rounded-2xl border border-fg/10`}
       style={{ background: "linear-gradient(150deg, #3a1230 0%, #1e0c1b 70%)" }}
     >
       {src ? (

@@ -15,7 +15,7 @@ export default function RangeExplorer() {
   const t = TIERS[sel];
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+    <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
       {/* tabs */}
       <div className="flex flex-wrap gap-2.5">
         {TIERS.map((tier, i) => {
@@ -70,7 +70,7 @@ export default function RangeExplorer() {
         </motion.div>
       </AnimatePresence>
 
-      <p className="mt-6 border-t border-white/8 pt-5 font-sans text-[11px] italic text-ink/40">
+      <p className="mt-6 border-t border-fg/8 pt-5 font-sans text-[11px] italic text-ink/40">
         The first tier pays the bills, the second builds distinctiveness, the third is the reason anyone tells a friend.
       </p>
     </div>

@@ -2,11 +2,9 @@
 
 import { useTheme } from "@/components/providers/ThemeProvider";
 
-// Sun / moon theme switch. Hidden on forced-dark routes (case studies) where
-// toggling would do nothing visible.
+// Sun / moon theme switch.
 export default function ThemeToggle({ className = "" }: { className?: string }) {
-  const { theme, toggle, forced } = useTheme();
-  if (forced) return null;
+  const { theme, toggle } = useTheme();
 
   const isDark = theme === "dark";
 

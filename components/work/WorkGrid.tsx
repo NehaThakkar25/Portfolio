@@ -52,7 +52,7 @@ export default function WorkGrid() {
               onClick={() => setActive(t.slug)}
               className={`rounded-full border px-4 py-2 font-sans text-[12px] uppercase tracking-[0.14em] transition-all duration-300 ${
                 selected
-                  ? "border-rouge bg-rouge/10 text-white shadow-[0_0_24px_rgba(232,80,111,0.25)]"
+                  ? "border-rouge bg-rouge text-white shadow-[0_0_24px_rgba(232,80,111,0.25)]"
                   : "border-fg/12 text-ink/55 hover:border-rouge/40 hover:text-ink"
               }`}
             >

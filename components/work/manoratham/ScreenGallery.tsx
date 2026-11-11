@@ -28,7 +28,7 @@ export default function ScreenGallery() {
               key={sc.key}
               onClick={() => setSel(i)}
               className={`rounded-full border px-5 py-2 font-sans text-[12px] uppercase tracking-[0.14em] transition-all duration-300 ${
-                active ? "border-rouge bg-rouge/10 text-white" : "border-white/12 text-ink/55 hover:border-rouge/40 hover:text-ink"
+                active ? "border-rouge bg-rouge text-white" : "border-fg/12 text-ink/55 hover:border-rouge/40 hover:text-ink"
               }`}
             >
               {sc.label}

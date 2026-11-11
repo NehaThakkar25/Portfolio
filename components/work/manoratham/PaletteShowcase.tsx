@@ -48,7 +48,7 @@ export default function PaletteShowcase() {
               onFocus={() => setSel(i)}
               onClick={() => setSel(i)}
               className={`flex items-center gap-3 rounded-xl border p-2.5 text-left transition-all ${
-                sel === i ? "border-[#33291f]/40 bg-white/40" : "border-transparent hover:bg-white/30"
+                sel === i ? "border-[#33291f]/40 bg-fg/40" : "border-transparent hover:bg-fg/30"
               }`}
             >
               <span className="h-9 w-9 shrink-0 rounded-lg border border-black/10" style={{ background: p.hex }} />

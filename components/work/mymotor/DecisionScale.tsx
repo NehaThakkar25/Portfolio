@@ -30,7 +30,7 @@ export default function DecisionScale() {
   const decided = count === 3;
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-9">
+    <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-9">
       {/* the balance */}
       <div className="relative mx-auto h-[210px] w-full max-w-[440px]">
         {/* beam + pans, pivoting on the fulcrum */}
@@ -68,7 +68,7 @@ export default function DecisionScale() {
 
         {/* fulcrum */}
         <div className="absolute left-1/2 top-[58px] -translate-x-1/2">
-          <div className="h-[92px] w-1 rounded-full bg-white/15" />
+          <div className="h-[92px] w-1 rounded-full bg-fg/15" />
           <div
             className="mx-auto -mt-1 h-0 w-0 border-x-[26px] border-t-[30px] border-x-transparent"
             style={{ borderTopColor: "rgba(255,255,255,0.10)" }}
@@ -86,8 +86,8 @@ export default function DecisionScale() {
             exit={{ opacity: 0, y: -8 }}
             className={`rounded-full border px-5 py-2 font-sans text-[11px] uppercase tracking-[0.18em] ${
               decided
-                ? "border-rouge bg-rouge/10 text-white shadow-[0_0_28px_rgba(232,80,111,0.3)]"
-                : "border-white/12 text-ink/50"
+                ? "border-rouge bg-rouge text-white shadow-[0_0_28px_rgba(232,80,111,0.3)]"
+                : "border-fg/12 text-ink/50"
             }`}
           >
             {decided ? "Verdict: Proceed" : "Weigh the case for it →"}
@@ -106,14 +106,14 @@ export default function DecisionScale() {
               className={`group rounded-2xl border p-5 text-left transition-all duration-300 ${
                 active
                   ? "border-rouge/50 bg-rouge/[0.06]"
-                  : "border-white/10 bg-white/[0.02] hover:border-rouge/30"
+                  : "border-fg/10 bg-fg/[0.02] hover:border-rouge/30"
               }`}
             >
               <div className="flex items-center justify-between">
                 <span className="font-serif text-[17px] text-ink">{t.title}</span>
                 <span
                   className={`grid h-5 w-5 place-items-center rounded-full border text-[11px] transition-colors ${
-                    active ? "border-rouge bg-rouge text-white" : "border-white/25 text-ink/40"
+                    active ? "border-rouge bg-rouge text-white" : "border-fg/25 text-ink/40"
                   }`}
                 >
                   {active ? "✓" : "+"}
@@ -129,7 +129,7 @@ export default function DecisionScale() {
 }
 
 function Rod() {
-  return <div className="mx-auto h-9 w-px bg-white/20" />;
+  return <div className="mx-auto h-9 w-px bg-fg/20" />;
 }
 
 function Pan({
@@ -151,8 +151,8 @@ function Pan({
         active
           ? tone === "build"
             ? "border-rouge/50 bg-rouge/[0.08]"
-            : "border-white/25 bg-white/[0.05]"
-          : "border-white/10 bg-white/[0.02] opacity-60"
+            : "border-fg/25 bg-fg/[0.05]"
+          : "border-fg/10 bg-fg/[0.02] opacity-60"
       }`}
       style={glow ? { boxShadow: `0 0 ${8 + glow * 8}px rgba(232,80,111,${0.12 + glow * 0.08})` } : undefined}
     >

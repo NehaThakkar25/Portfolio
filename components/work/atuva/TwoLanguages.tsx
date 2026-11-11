@@ -13,10 +13,10 @@ export default function TwoLanguages() {
   const [kitchen, setKitchen] = useState(true);
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+    <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-ink/55">Two languages, kept apart</span>
-        <div className="inline-flex rounded-full border border-white/12 bg-white/[0.02] p-1">
+        <div className="inline-flex rounded-full border border-fg/12 bg-fg/[0.02] p-1">
           <button
             onClick={() => setKitchen(false)}
             className="rounded-full px-4 py-1.5 font-sans text-[12px] uppercase tracking-[0.12em] transition-colors"

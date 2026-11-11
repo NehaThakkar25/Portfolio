@@ -5,7 +5,7 @@ export default function TypeSpecimen() {
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {/* display */}
-      <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-7">
+      <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-7">
         <div className="flex items-baseline justify-between">
           <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-rouge-soft/70">Display</span>
           <span className="font-sans text-[11px] text-ink/40">Bricolage Grotesque</span>
@@ -20,7 +20,7 @@ export default function TypeSpecimen() {
       </div>
 
       {/* body */}
-      <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-7">
+      <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-7">
         <div className="flex items-baseline justify-between">
           <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-rouge-soft/70">Body</span>
           <span className="font-sans text-[11px] text-ink/40">Lato</span>
@@ -35,7 +35,7 @@ export default function TypeSpecimen() {
       </div>
 
       {/* data */}
-      <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-7">
+      <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-7">
         <div className="flex items-baseline justify-between">
           <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-rouge-soft/70">Data</span>
           <span className="font-sans text-[11px] text-ink/40">Lato · tabular</span>

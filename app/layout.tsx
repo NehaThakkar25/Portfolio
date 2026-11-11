@@ -50,12 +50,12 @@ export default function RootLayout({
       className={`${playfair.variable} ${mulish.variable} h-full`}
     >
       <body className="min-h-full">
-        {/* Apply the saved theme before paint (default dark), and always force
-            dark on immersive case-study routes, so there is no flash. */}
+        {/* Apply the theme before paint (default dark) so there is no flash.
+            A ?theme=light|dark URL param overrides and is remembered. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var p=location.pathname;var forced=/^\\/work\\/[^\\/]+/.test(p);var t=forced?'dark':(localStorage.getItem('theme')||'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();",
+              "(function(){try{var q=new URLSearchParams(location.search).get('theme');var t=(q==='light'||q==='dark')?q:(localStorage.getItem('theme')||'dark');if(q==='light'||q==='dark'){localStorage.setItem('theme',q);}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();",
           }}
         />
         <JsonLd data={personSchema} />

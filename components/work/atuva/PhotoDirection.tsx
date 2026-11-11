@@ -36,7 +36,7 @@ export default function PhotoDirection() {
     <div>
       {/* toggle */}
       <div className="mb-6 flex justify-center">
-        <div className="inline-flex rounded-full border border-white/12 bg-white/[0.02] p-1">
+        <div className="inline-flex rounded-full border border-fg/12 bg-fg/[0.02] p-1">
           {(["Always", "Never"] as const).map((m) => {
             const active = mode === m;
             const tone = m === "Always" ? "#8CC152" : "#F75454";

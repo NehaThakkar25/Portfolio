@@ -23,7 +23,7 @@ export default function MapDiscovery() {
   return (
     <div className="grid gap-5 lg:grid-cols-[1.35fr_0.85fr]">
       {/* ── interactive map ── */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[rgba(10,4,7,0.6)] p-2">
+      <div data-theme="dark" className="relative overflow-hidden rounded-3xl border border-fg/10 bg-[rgba(10,4,7,0.6)] p-2">
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
           {/* grid + roads */}
           <svg viewBox="0 0 400 300" className="absolute inset-0 h-full w-full" aria-hidden="true">
@@ -58,7 +58,7 @@ export default function MapDiscovery() {
                 )}
                 <span
                   className={`relative flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-sans text-[11px] font-semibold tabular-nums backdrop-blur-sm ${
-                    active ? "border-rouge bg-[rgba(64,22,38,0.95)] text-white" : "border-white/20 bg-[rgba(18,7,11,0.9)] text-ink/85"
+                    active ? "border-rouge bg-[rgba(64,22,38,0.95)] text-white" : "border-fg/20 bg-[rgba(18,7,11,0.9)] text-ink/85"
                   }`}
                 >
                   <span className="h-2 w-2 rounded-full" style={{ background: dotColor }} />
@@ -76,7 +76,7 @@ export default function MapDiscovery() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/30 px-5 py-4"
+            className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-fg/10 bg-black/30 px-5 py-4"
           >
             <div>
               <div className="font-serif text-[19px] text-ink">{p.name}</div>
@@ -92,7 +92,7 @@ export default function MapDiscovery() {
 
       {/* ── two questions + pin anatomy ── */}
       <div className="flex flex-col gap-5">
-        <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6">
+        <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6">
           <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-ink/55">The mind's first filter</span>
           <p className="mt-3 text-[14px] leading-relaxed text-ink/60">
             Low on charge and slightly on edge, a driver's brain runs one fast filter before anything else:
@@ -103,7 +103,7 @@ export default function MapDiscovery() {
           </div>
           <div
             className={`mt-5 rounded-xl border px-4 py-3 text-center font-sans text-[12px] uppercase tracking-[0.14em] transition-colors ${
-              worth ? "border-rouge/40 bg-rouge/[0.07] text-rouge-soft" : "border-white/12 bg-white/[0.02] text-ink/50"
+              worth ? "border-rouge/40 bg-rouge/[0.07] text-rouge-soft" : "border-fg/12 bg-fg/[0.02] text-ink/50"
             }`}
           >
             {worth ? "Worth stopping for" : "Keep looking"}
@@ -111,7 +111,7 @@ export default function MapDiscovery() {
         </div>
 
         {/* anatomy */}
-        <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6">
+        <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6">
           <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-ink/55">Read a pin</span>
           <div className="mt-4 flex items-center gap-5">
             <span className="relative flex shrink-0 items-center gap-1.5 rounded-full border-2 border-rouge bg-[rgba(64,22,38,0.95)] px-3 py-2 font-sans text-[13px] font-semibold text-white shadow-[0_0_22px_rgba(232,80,111,0.4)]">
@@ -145,7 +145,7 @@ function Answer({ ok, label }: { ok: boolean; label: string }) {
 
 function Verdict({ n, q, ok }: { n: string; q: string; ok: boolean }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-white/8 bg-black/20 px-4 py-3">
+    <div className="flex items-center gap-3 rounded-xl border border-fg/8 bg-black/20 px-4 py-3">
       <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-rouge/40 font-serif text-[13px] italic text-rouge-soft">
         {n}
       </span>

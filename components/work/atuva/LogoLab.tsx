@@ -40,7 +40,7 @@ export default function LogoLab() {
   const userImg = mis !== null ? MISUSE_IMG[mis] : undefined;
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+    <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-ink/55">Eight ways to break the mark</span>
         <span
@@ -94,7 +94,7 @@ export default function LogoLab() {
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         <button
           onClick={() => setMis(null)}
-          className={`rounded-full border px-4 py-2 font-sans text-[12px] transition-colors ${mis === null ? "border-[#8CC152] bg-[#8CC152]/10 text-white" : "border-white/12 text-ink/55 hover:border-[#8CC152]/50"}`}
+          className={`rounded-full border px-4 py-2 font-sans text-[12px] transition-colors ${mis === null ? "border-[#8CC152] bg-[#8CC152] text-white" : "border-fg/12 text-ink/55 hover:border-[#8CC152]/50"}`}
         >
           Correct
         </button>
@@ -102,7 +102,7 @@ export default function LogoLab() {
           <button
             key={m.title}
             onClick={() => setMis(i)}
-            className={`rounded-full border px-4 py-2 font-sans text-[12px] transition-colors ${mis === i ? "border-rouge bg-rouge/10 text-white" : "border-white/12 text-ink/55 hover:border-rouge/50"}`}
+            className={`rounded-full border px-4 py-2 font-sans text-[12px] transition-colors ${mis === i ? "border-rouge bg-rouge text-white" : "border-fg/12 text-ink/55 hover:border-rouge/50"}`}
           >
             {m.title}
           </button>
@@ -110,7 +110,7 @@ export default function LogoLab() {
       </div>
 
       {/* anatomy */}
-      <div className="mt-8 grid gap-3 border-t border-white/8 pt-6 sm:grid-cols-3">
+      <div className="mt-8 grid gap-3 border-t border-fg/8 pt-6 sm:grid-cols-3">
         {ANATOMY.map((a) => (
           <div key={a.k}>
             <div className="font-serif text-[16px] text-rouge-soft">{a.k}</div>

@@ -25,7 +25,7 @@ export default function Metrics() {
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       {/* instrumented funnel */}
-      <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+      <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
         <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-ink/55">The instrumented funnel</span>
         <p className="mt-2 text-[13px] leading-relaxed text-ink/55">
           Analytics events were annotated into the design at handoff, so the funnel was legible from day one.
@@ -48,7 +48,7 @@ export default function Metrics() {
           ))}
         </div>
 
-        <div className="mt-5 rounded-xl border border-white/10 bg-black/25 px-4 py-3">
+        <div className="mt-5 rounded-xl border border-fg/10 bg-fg/[0.06] px-4 py-3">
           <code className="font-sans text-[12px] text-rouge-soft">{a.event}</code>
           <span className="ml-2 text-[13px] text-ink/60">{a.note}</span>
         </div>
@@ -60,7 +60,7 @@ export default function Metrics() {
       {/* qualitative impact */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {IMPACT.map((m) => (
-          <div key={m.head} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+          <div key={m.head} className="flex flex-col rounded-2xl border border-fg/10 bg-fg/[0.02] p-5">
             <span className="mb-3 h-0.5 w-8 rounded-full bg-rouge" />
             <h3 className="font-serif text-[19px] leading-tight text-ink">{m.head}</h3>
             <p className="mt-2 text-[13px] leading-relaxed text-ink/60">{m.body}</p>

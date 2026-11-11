@@ -13,7 +13,7 @@ const DOTS = [
 // Code-native Work-card cover for the Atuva case study.
 export default function AtuvaCover() {
   return (
-    <div className="absolute inset-0 overflow-hidden" style={{ background: "radial-gradient(120% 100% at 50% 0%, #6F2F66, #2a0a16 78%)" }}>
+    <div data-theme="dark" className="absolute inset-0 overflow-hidden" style={{ background: "radial-gradient(120% 100% at 50% 0%, #6F2F66, #2a0a16 78%)" }}>
       {DOTS.map((d, i) => (
         <span
           key={i}

@@ -8,7 +8,7 @@ export default function RangeTiers() {
       {TIERS.map((t) => (
         <div
           key={t.name}
-          className="flex flex-col rounded-3xl border-2 bg-white/[0.02] p-6 transition-transform duration-300 hover:-translate-y-1"
+          className="flex flex-col rounded-3xl border-2 bg-fg/[0.02] p-6 transition-transform duration-300 hover:-translate-y-1"
           style={{ borderColor: `${t.color}66` }}
         >
           <div className="flex items-center gap-2.5">

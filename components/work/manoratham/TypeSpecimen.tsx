@@ -29,7 +29,7 @@ export default function TypeSpecimen() {
           <p className="mt-3 font-sans text-[12px] text-[#8a7a5f]">For the lines meant to be felt.</p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-7">
+        <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-7">
           <div className="flex items-baseline justify-between">
             <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-rouge-soft/70">Body · Satoshi</span>
             <span className="font-sans text-[11px] text-ink/40">Clarity</span>

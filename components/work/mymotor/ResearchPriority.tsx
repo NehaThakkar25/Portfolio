@@ -31,7 +31,7 @@ export default function ResearchPriority() {
   const dim = (f: Finding) => source !== "all" && f.src !== source;
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+    <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
       {/* source selector */}
       <div className="flex flex-wrap gap-2">
         {SOURCES.map((s) => (
@@ -39,7 +39,7 @@ export default function ResearchPriority() {
             key={s.key}
             onClick={() => setSource(s.key)}
             className={`flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-[12px] uppercase tracking-[0.12em] transition-all ${
-              source === s.key ? "border-rouge bg-rouge/10 text-white" : "border-white/12 text-ink/55 hover:border-rouge/40"
+              source === s.key ? "border-rouge bg-rouge text-white" : "border-fg/12 text-ink/55 hover:border-rouge/40"
             }`}
           >
             {s.key !== "all" && <span className="h-2 w-2 rounded-full" style={{ background: dot(s.key as "competitor" | "user") }} />}
@@ -55,9 +55,9 @@ export default function ResearchPriority() {
       {/* priority lanes */}
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         {(["major", "minor"] as const).map((lane) => (
-          <div key={lane} className="rounded-2xl border border-white/8 bg-black/20 p-5">
+          <div key={lane} className="rounded-2xl border border-fg/8 bg-fg/[0.05] p-5">
             <div className="mb-4 flex items-center gap-2.5">
-              <span className={`h-2.5 w-2.5 rounded-full ${lane === "major" ? "bg-rouge" : "bg-white/30"}`} />
+              <span className={`h-2.5 w-2.5 rounded-full ${lane === "major" ? "bg-rouge" : "bg-fg/30"}`} />
               <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-ink/70">
                 {lane === "major" ? "Solve first · major" : "Solve later · minor"}
               </span>
@@ -69,7 +69,7 @@ export default function ResearchPriority() {
                   animate={{ opacity: dim(f) ? 0.25 : 1 }}
                   transition={{ duration: 0.3 }}
                   className={`flex items-center gap-3 rounded-xl border px-4 py-3 ${
-                    lane === "major" ? "border-rouge/25 bg-rouge/[0.04]" : "border-white/8 bg-white/[0.02]"
+                    lane === "major" ? "border-rouge/25 bg-rouge/[0.04]" : "border-fg/8 bg-fg/[0.02]"
                   }`}
                 >
                   <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: dot(f.src) }} />

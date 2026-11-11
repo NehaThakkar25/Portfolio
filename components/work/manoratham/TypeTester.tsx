@@ -19,14 +19,14 @@ export default function TypeTester() {
           onChange={(e) => setText(e.target.value.slice(0, 24))}
           placeholder="Type a word…"
           aria-label="Type to preview the fonts"
-          className="mt-3 w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 font-sans text-[18px] text-ink placeholder:text-ink/35 focus:border-rouge focus:outline-none"
+          className="mt-3 w-full rounded-xl border border-fg/15 bg-fg/[0.04] px-4 py-3 font-sans text-[18px] text-ink placeholder:text-ink/35 focus:border-rouge focus:outline-none"
         />
         <div className="mt-3 flex flex-wrap gap-2">
           {PRESETS.map((p) => (
             <button
               key={p}
               onClick={() => setText(p)}
-              className={`rounded-full border px-3 py-1.5 font-sans text-[12px] transition-colors ${shown === p ? "border-rouge bg-rouge/10 text-white" : "border-white/12 text-ink/55 hover:border-rouge/40 hover:text-ink"}`}
+              className={`rounded-full border px-3 py-1.5 font-sans text-[12px] transition-colors ${shown === p ? "border-rouge bg-rouge text-white" : "border-fg/12 text-ink/55 hover:border-rouge/40 hover:text-ink"}`}
             >
               {p}
             </button>
@@ -57,7 +57,7 @@ export default function TypeTester() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-7">
+        <div className="rounded-3xl border border-fg/10 bg-fg/[0.02] p-7">
           <div className="flex items-baseline justify-between">
             <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-rouge-soft/70">Body · Satoshi</span>
             <span className="font-sans text-[11px] text-ink/40">Clarity</span>

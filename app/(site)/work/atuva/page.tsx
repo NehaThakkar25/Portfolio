@@ -70,7 +70,7 @@ function Pull({ children }: { children: React.ReactNode }) {
   );
 }
 function Rule() {
-  return <div className="mx-auto my-[7vh] h-px max-w-[720px] bg-white/8" />;
+  return <div className="mx-auto my-[7vh] h-px max-w-[720px] bg-fg/8" />;
 }
 
 export default function AtuvaCaseStudy() {
@@ -244,7 +244,7 @@ export default function AtuvaCaseStudy() {
         <div className="grid gap-4 sm:grid-cols-2">
           {REFLECTIONS.map((r, i) => (
             <Reveal key={r.lead} delay={(i % 2) * 80}>
-              <div className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+              <div className="h-full rounded-2xl border border-fg/10 bg-fg/[0.02] p-6">
                 <span className="font-serif text-[15px] italic text-rouge-soft">{String(i + 1).padStart(2, "0")}</span>
                 <h4 className="mt-2 font-serif text-[19px] leading-snug text-ink">{r.lead}</h4>
                 <p className="mt-2 text-[14px] leading-relaxed text-ink/60">{r.body}</p>
@@ -256,7 +256,7 @@ export default function AtuvaCaseStudy() {
 
       {/* closing CTA */}
       <Wide>
-        <div className="mt-[6vh] flex flex-col items-center gap-6 border-t border-white/10 pt-[7vh] text-center">
+        <div className="mt-[6vh] flex flex-col items-center gap-6 border-t border-fg/10 pt-[7vh] text-center">
           <h2 className="max-w-2xl font-serif text-[clamp(28px,4.5vw,48px)] font-normal italic leading-[1.1]">
             Have a brand that deserves a system this considered?
           </h2>

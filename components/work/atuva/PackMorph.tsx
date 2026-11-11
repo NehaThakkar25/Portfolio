@@ -21,7 +21,7 @@ export default function PackMorph() {
 
   return (
     <div
-      className="relative overflow-hidden rounded-3xl border border-white/10 p-6 transition-colors duration-500 sm:p-10"
+      className="relative overflow-hidden rounded-3xl border border-fg/10 p-6 transition-colors duration-500 sm:p-10"
       style={{ background: `radial-gradient(120% 90% at 50% -10%, ${hero.hex}22, rgba(10,4,7,0) 60%), rgba(255,255,255,0.02)` }}
     >
       <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
